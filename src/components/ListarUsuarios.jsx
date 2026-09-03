@@ -21,12 +21,17 @@ export default function ListarUsuarios() {
                 const data = await resp.json()
                 setUsuarios(data)
             } catch (e) {
-                setErro(e.message)
+                if (e.name !== 'AbortError') {
+                    // Ignora AbortError: é quando nós mesmos cancelamos
+                    setErro(e.message)
+                }
             } finally {
                 setCarregando(false)
             }
         }
         buscar()
+
+        return () => controle.abort()
     }, [])
 
     if (carregando) return <p>Carregando...</p>
