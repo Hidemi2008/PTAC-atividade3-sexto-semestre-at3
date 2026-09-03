@@ -18,7 +18,7 @@ export default function ListarUsuarios() {
                     // 4xx ou 5xx — fetch NÃO rejeita para esses status! Precisamos lançar à mão.
                     throw new Error(`HTTP ${resp.status} — ${resp.statusText}`)
                 }
-                const data = await resp.json()
+                const data = []
                 setUsuarios(data)
             } catch (e) {
                 if (e.name !== 'AbortError') {
