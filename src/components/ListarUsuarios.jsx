@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+import StatusAPI from './StatusAPI'
+
 
 export default function ListarUsuarios() {
     const [usuarios, setUsuarios] = useState([])
@@ -18,7 +20,7 @@ export default function ListarUsuarios() {
                     // 4xx ou 5xx — fetch NÃO rejeita para esses status! Precisamos lançar à mão.
                     throw new Error(`HTTP ${resp.status} — ${resp.statusText}`)
                 }
-                const data = []
+                const data = await resp.json()
                 setUsuarios(data)
             } catch (e) {
                 if (e.name !== 'AbortError') {
@@ -34,9 +36,7 @@ export default function ListarUsuarios() {
         return () => controle.abort()
     }, [])
 
-    if (carregando) return <p>Carregando...</p>
-    if (erro) return <p>Erro: {erro}</p>
-    if (usuarios.length === 0) return <p>Nenhum usuário encontrado.</p>
+    StatusAPI(usuarios, carregando, erro)
 
     return (
         <>
